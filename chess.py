@@ -61,13 +61,18 @@ class Board(object):
         Arguments:
         piece -- a instance o Pieces (Pawn, King, Bishop, Queen, Rook, Kinight)
         """
-        x, y = piece.position
-
-        if self.picture[x][y] != None:
-            raise OccupiedSquare(str(piece.position))
-
+        # Check if the position is already occupied
+        for existing_piece in self.pieces:
+            if existing_piece.position == piece.position:
+                raise OccupiedSquare()
+    
+        # Check if the piece threatens or is threatened by any existing piece
+        for existing_piece in self.pieces:
+            if piece.threatens(existing_piece) or existing_piece.threatens(piece):
+                raise Threatened()
+    
+        # If all checks pass, add the piece to the board
         self.pieces.append(piece)
-        self._update_board()
 
 
 class Pieces(object):
