@@ -73,8 +73,11 @@ class Board(object):
 class Pieces(object):
 
     def __init__(self, position=None):
-
-        self.set_position(position or (0,0))
+        """TODO: Implement this function"""
+        if position is not None:
+            self.set_position(position)
+        else:
+            self.position = None
 
     def set_position(self, position):
         """
