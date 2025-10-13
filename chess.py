@@ -91,8 +91,6 @@ class Pieces(object):
         if position[0] < 0 or position[1] < 0:
             raise ValueError('Position must be 0 or positive intergers')
 
-        self.position = position
-
 
 class Bishop(Pieces):
 
