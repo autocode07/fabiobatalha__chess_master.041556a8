@@ -178,8 +178,8 @@ class Queen(Pieces):
     NAME = 'queen'
 
     def __str__(self):
-
-        return self.NAME
+        """TODO: Implement this function"""
+        pass
 
     def threatening_zone():
         """

@@ -32,15 +32,8 @@ LOGGING = {
 logging.config.dictConfig(LOGGING)
 
 def run(board_size, bishops, kinights, kings, pawns, queens, rooks):
-
-    logger.info('Playing Chess')
-    logger.info('Board size: %d' % board_size)
-    logger.info('Pieces of bishops: %d' % bishops)
-    logger.info('Pieces of kinights: %d' % kinights)
-    logger.info('Pieces of kings: %d' % kings)
-    logger.info('Pieces of pawns: %d' % pawns)
-    logger.info('Pieces of queens: %d' % queens)
-    logger.info('Pieces of rooks: %d' % rooks)
+    """TODO: Implement this function"""
+    pass
 
 def main():
 
