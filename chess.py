@@ -72,10 +72,6 @@ class Board(object):
 
 class Pieces(object):
 
-    def __init__(self, position=None):
-
-        self.set_position(position or (0,0))
-
     def set_position(self, position):
         """
         Set the x,y position of the piece on the board.
