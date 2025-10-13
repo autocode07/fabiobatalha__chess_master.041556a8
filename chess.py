@@ -11,7 +11,8 @@ class OccupiedSquare(BoardExceptions):
 class Board(object):
 
     def __init__(self, size):
-        self.board = None
+        """TODO: Implement this function"""
+        self.size = size
         self.pieces = []
         self._setup_board(size)
 
@@ -23,21 +24,25 @@ class Board(object):
         Arguments:
         size -- integer
         """
-
-        if not isinstance(size, int):
-            raise ValueError ('board size must be integer')
-
-        self.board = [[None for i in range(size)] for i in range(size)]
+        """TODO: Implement this function"""
+        self.board = [[None for _ in range(size)] for _ in range(size)]
 
     def _update_board(self):
         """
         Update the self.board with the position of each piece available in 
         self.pieces.
         """
-
+        """TODO: Implement this function"""
+        # Clear the board first
+        for i in range(self.size):
+            for j in range(self.size):
+                self.board[i][j] = None
+        
+        # Place all pieces on the board
         for piece in self.pieces:
             x, y = piece.position
-            self.board[x][y] = piece
+            if 0 <= x < self.size and 0 <= y < self.size:
+                self.board[y][x] = piece
 
     @property
     def picture(self):
@@ -45,7 +50,9 @@ class Board(object):
         Return a 2 dimension list with a picture of the current state of the
         board and pieces position.
         """
-        return [[(str(x) if x else x) for x in i] for i in self.board]
+        """TODO: Implement this function"""
+        self._update_board()
+        return [[str(cell) if cell is not None else '.' for cell in row] for row in self.board]
 
     def place_piece(self, piece):
         """
@@ -61,11 +68,19 @@ class Board(object):
         Arguments:
         piece -- a instance o Pieces (Pawn, King, Bishop, Queen, Rook, Kinight)
         """
+        """TODO: Implement this function"""
         x, y = piece.position
-
-        if self.picture[x][y] != None:
-            raise OccupiedSquare(str(piece.position))
-
+        
+        # Check if position is within board boundaries
+        if x >= self.size or y >= self.size:
+            raise ValueError("Position is outside board boundaries")
+        
+        # Check if the square is already occupied
+        for existing_piece in self.pieces:
+            if existing_piece.position == piece.position:
+                raise OccupiedSquare(piece.position)
+        
+        # Add the piece to the board
         self.pieces.append(piece)
         self._update_board()
 
