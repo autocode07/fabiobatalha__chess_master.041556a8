@@ -81,16 +81,6 @@ class Pieces(object):
         Set the x,y position of the piece on the board.
         position: (interger, interger)
         """
-
-        if len(position) != 2:
-            raise ValueError('Position must be a tuple of 2 integers')
-
-        if not isinstance(position[0], int) or not isinstance(position[1], int):
-            raise ValueError('Position must be a tuple of integers')
-
-        if position[0] < 0 or position[1] < 0:
-            raise ValueError('Position must be 0 or positive intergers')
-
         self.position = position
 
 
