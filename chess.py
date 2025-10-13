@@ -165,8 +165,6 @@ class Pawn(Pieces):
         """
         zone = []
 
-        x, y = self.position
-
         zone.append((x+1, y+1))
         zone.append((x-1, y+1))
 
