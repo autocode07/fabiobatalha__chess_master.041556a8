@@ -72,9 +72,9 @@ class Board(object):
 
 class Pieces(object):
 
-    def __init__(self, position=None):
-
-        self.set_position(position or (0,0))
+    def __init__(self, position):
+        """TODO: Implement this function"""
+        self.position = position
 
     def set_position(self, position):
         """
